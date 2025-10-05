@@ -1,0 +1,1781 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" id="sixapart-standard" lang="zh-CN">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta name="generator" content="Movable Type  5.2.2" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!--link rel="stylesheet" href="http://www.ruanyifeng.com/blog/styles.css" type="text/css" /-->
+<link rel="start" href="https://www.ruanyifeng.com/blog/" title="Home" />
+<link rel="alternate" type="application/atom+xml" title="Recent Entries" href="https://feeds.feedburner.com/ruanyifeng" />
+<script type="text/javascript" src="https://www.ruanyifeng.com/blog/mt.js"></script>
+<script type="text/javascript" src="/blog/advertisements.js"></script>
+<!--
+<rdf:RDF xmlns="http://web.resource.org/cc/"
+         xmlns:dc="http://purl.org/dc/elements/1.1/"
+         xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+<Work rdf:about="http://www.ruanyifeng.com/blog/">
+<dc:title>阮一峰的网络日志</dc:title>
+<dc:description>Ruan YiFeng&apos;s Blog</dc:description>
+<license rdf:resource="http://creativecommons.org/licenses/by-nc-nd/3.0/" />
+</Work>
+<License rdf:about="http://creativecommons.org/licenses/by-nc-nd/3.0/">
+</License>
+</rdf:RDF>
+-->
+
+<style>
+body {
+  background-color: #f5f5d5;
+}
+
+#container::before {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  background: rgba(0,0,0,0.1);
+  text-align: center;
+  content: "本站显示不正常，可能因为您使用了广告拦截器。";
+}
+
+</style>
+<script>
+function loadjscssfile(filename, filetype){
+    if (filetype=="js"){ //if filename is a external JavaScript file
+        var fileref=document.createElement('script')
+        fileref.setAttribute("type","text/javascript")
+        fileref.setAttribute("src", filename)
+    }
+    else if (filetype=="css"){ //if filename is an external CSS file
+        var fileref=document.createElement("link")
+        fileref.setAttribute("rel", "stylesheet")
+        fileref.setAttribute("type", "text/css")
+        fileref.setAttribute("href", filename)
+    }
+    if (typeof fileref!="undefined")
+        document.getElementsByTagName("head")[0].appendChild(fileref)
+}
+//loadjscssfile("http://www.ruanyifeng.com/blog/styles.css", "css");
+loadjscssfile('/static/themes/theme_scrapbook/theme_scrapbook.min.css', "css");
+
+
+function checker() {
+  if (/mobile|android/i.test(navigator.userAgent)) return; 
+  window.comments && window.comments.setAttribute("style", "!important");
+  // var img = document.querySelector('img[src^="http://www.ruanyifeng.com/blog/images"]');
+  var img = document.querySelector('a > img[src*="wangbase.com/blogimg/asset/"]');
+  var isAdblocker = (typeof adblock === 'undefined');
+  if (
+    /*isAdblocker || */
+    (img && window.getComputedStyle(img).display === 'none') ||
+    (img && window.getComputedStyle(img.parentElement).display === 'none')
+  ){
+    var sponsor = document.querySelector('#main-content');
+    var prompt = document.createElement('div');
+    prompt.style = 'border: 1px solid #c6c6c6;border-radius: 4px;background-color: #f5f2f0;padding: 15px; font-size: 14px;';
+    prompt.innerHTML = '<p>您使用了广告拦截器，导致本站内容无法显示。</p><p>请将 www.ruanyifeng.com 加入白名单，解除广告屏蔽后，刷新页面。谢谢。</p>';
+    sponsor.parentNode.replaceChild(prompt, sponsor);
+    // document.querySelector('#main-content').innerHTML = '';
+  }
+}
+
+setTimeout(checker, 1000);
+</script>
+
+<script type="text/javascript" charset="UTF-8" src="https://cdn.wwads.cn/js/makemoney.js" async></script>
+
+
+    
+    <link rel="prev" href="https://www.ruanyifeng.com/blog/2016/11/javascript.html" title="JavaScript 全栈工程师培训教程" />
+    <link rel="next" href="https://www.ruanyifeng.com/blog/2016/12/user_space_vs_kernel_space.html" title="User space 与 Kernel space" />
+    
+    <title>理解字节序 - 阮一峰的网络日志</title>
+</head>
+<body id="scrapbook" class="mt-entry-archive one-column">
+<script>
+if (/mobile/i.test(navigator.userAgent) || /android/i.test(navigator.userAgent)) document.body.classList.add('mobile');
+
+/*
+window.addEventListener('load', function(event) {
+  setTimeout(function () {
+    hab('#sup-post-2');
+    hab('#cre-inner');
+  }, 1000);
+});
+*/
+</script>
+    <div id="container">
+        <div id="container-inner">
+
+            <div id="header">
+    <div id="header-inner">
+        <div id="header-content">
+
+
+            <div id="header-name">阮一峰的网络日志 <span id="site_location"> » <a href="https://www.ruanyifeng.com/blog/" accesskey="1">首页</a></span><span id="site_archive"> » <a href="https://www.ruanyifeng.com/blog/archives.html">档案</a></span>
+</div>
+
+<div id="google_search">
+<!-- SiteSearch Google -->
+<form action="https://www.baidu.com/s" target="_blank" method="get" id="cse-search-box">
+  <div>
+  <input type="text" size="20" name="origin" class="searchbox" id="sbi" value="" />
+  <input type="hidden" name="wd" value="" />
+  <!--input type="image" src="/static/themes/theme_scrapbook/images/top_search_submit.gif" class="searchbox_submit" value="" alt="搜索" name="sa" onclick="this.form.wd.value = this.form.origin.value + ' inurl:www.ruanyifeng.com/blog'" /-->
+  <input type="image" src="/static/themes/theme_scrapbook/images/top_search_submit.gif" class="searchbox_submit" value="" alt="搜索" name="sa" onclick="this.form.wd.value = this.form.origin.value + ' 阮一峰'" />
+</div>
+</form>
+
+<!-- SiteSearch Google -->
+</div>
+<div id="feed_icon">
+<a href="/feed.html?utm_source=" title="订阅Feed">
+<!--img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAAK/INwWK6QAAABl0RVh0U29mdHdhcmUAQWRvYmUgSW1hZ2VSZWFkeXHJZTwAAAUzSURBVHjavFdbbFRVFF3nPjoz7dTWTittaW0jUDRAUqaNojyqREnEQKgfUj9MqqAmhqRt/OCD4CuY+Kckoh+aiGKC+gMJbdHoRysJ8dkhhmJLNdDKtJU+6GMK87j3Hs85d2Z6HzNtMYWb3Dn3NWftvfba+5xNYDl+e6Fkj6yqb/oDRbWq14vlPBLRKCITkxf0ROLt+hNjp1PPSRK4kA3vF1dXNRcWlyA2OQU9eos9opAkAiKxD+XkKO6t15aRWO7J/MgmAZU8MEgexgZHMX518Dh72sYMmVKShnxWuWHdHtxKIDIYTgMuDzgfmSOIQkYMpdUF8OY92Hytt4/jvkg47czzU16iQovM3QFwmNck+Yyduu7D6NA0Z6JR4THntFs9V4tWQg6Ui3s6MwKDncsFTnXKLJhDSeUK3AgPtyhccDzmVs999buRt/1Vm4i0od+hX7+MRG87jPGB/w1u8FPj9xEw7McVrnYuOCvtpjTth3J/nTg99c8LRhKhr6D3dTB5R24bXFwbMXBsyZzeoXaycEpJ95TB09AGX/NpqLVNtw8urnVzLvHjFNxiFqRy2OOHuqUVnue+ACkoWzo4O6lGzTmuHq6nPvY2m9rVqjrIK2rMEKxqyG5NPAKt+wjo0LklgfNxJkZMA3KJvqRUk3z5UFY3QH14P0h+WUY79HPvgv7VuSg4ZRGY1YgZgqXmORccF17sy2ehnf9AeO085K2HQFbtXBScj0LcpgF2cN+WV+DZ/LJQu6gD4R7oV7pBJwbSgtMvfiPoVp56DySwxm7EtkMs1WdAB7qzggsDJKQYsHucSkOudrkiCPWR/fA2nYCn8SNIK4NptSMyAu3sAdDRkIsJdfth0LzSrODUoPNZ4KI9SxJI5UHk7D4GdQfz2us31c7CoHMjRkKuDPHseCMrONVhNcDJwMJpKFVvg9L4OaTiNWm1x789KCqkrXhVBiEz0WYCT2nAzQAD1/vaETv1GrRfP4Vx5cfMNcDPwvP0h0DhanPym7OIf/+O67vcJ1/PCJ4KgdzaUP6Wz+dU+5yIL6fV+PsHGAOdwlPpvvUOyeeAVGyCdqkDNB6DPjsBSrnndfOGevOh3RhGItxvA+fX1CtbGFhgYUFkFMZPR6F1HnClHq8HyubWtJexX06CRmdt33hrd7nA7SFY4qoGpnYuOKcRykPPgDCBcsHx9Iv+fNL2PueBehCWUfYQIIMGLOCcOmXDXsh1+yCt35tUPfvzGFuSvzvoinXOxqa02qOhM6733nVP2MAdaej2XN11DPKjLZCD+yBvahGCo7JfTKAN9UD7s8Oe9zUNIhz8fWI8DG2k38WCFdxugANcXrvTVd1IEbuv3Jour7Hzn7jLMBNfKs7R3i67gRVrbeCOEDhinmWhAatsqdquM2XzHZINhK2cqTjHr/XZdVJUbgN3MWAVXKbSyg9jesRW2xP9di+lwrL5ojM3m2H/kG9hwcIA37c71W6wJdW2J2S5nrjYbq/t1AHAhJsKQeyfPvf6IMJgghPJhFZ4x0KlfLFvt22du45Au/A1SOlGc0P672XXwhLtOcM0kTTEMMd0qkVmMNXxMd/tsedUjInr4SQDgOfeXMSiN0FCL5WHah4L1qqYXPJOJlttd+a5M+YpcG5poLYKQ5f+6JJ4r8bbJYP47hq4r7QAs9PjYNhHJd4o8l5taiwuOpa7AS4XKqI/5NjJbTnaWK92nLdLuhQAJayRNMiygXPBeQN+Qbvu0zDc3y+aUzhbkGR73sI7ljvUnndx2q3t+X8CDAD66FtrIL864AAAAABJRU5ErkJggg==" alt="" style="border: 0pt none;" /-->
+<img src="https://wangbase.com/blogimg/asset/202107/bg2021072117.png" alt="" style="border: 0pt none;" />
+</a></div>
+
+        </div>
+    </div>
+</div>
+
+
+
+            <div id="content">
+                <div id="content-inner">
+
+
+                    <div id="alpha">
+                        <div id="alpha-inner">
+
+
+                            <div id="entry-1916" class="entry-asset asset hentry">
+                                <div class="asset-header">
+<div class="asset-nav entry-nav">
+
+<div class="entry-location">
+<ul>
+<li>上一篇：<a href="https://www.ruanyifeng.com/blog/2016/11/javascript.html" title="JavaScript 全栈工程师培训教程">JavaScript&nbsp;</a></li>
+<li>下一篇：<a href="https://www.ruanyifeng.com/blog/2016/12/user_space_vs_kernel_space.html" title="User space 与 Kernel space">User&nbsp;space&nbsp;</a></li>
+</ul>
+</div>
+
+
+    
+                                    <div class="entry-categories">
+                                        <p>分类<span class="delimiter">：</span></p>
+                                        <ul>
+                                            <li><a href="https://www.ruanyifeng.com/blog/computer/" rel="tag">理解计算机</a></li>
+                                        </ul>
+                                    </div>
+    
+
+
+                                            
+<div class="entry-location-mobile" style="float: right;">
+<ul>
+<li><a href="https://www.ruanyifeng.com/blog/2016/11/javascript.html" title="JavaScript 全栈工程师培训教程">⇐&nbsp;</a></li>
+<li><a href="https://www.ruanyifeng.com/blog/2016/12/user_space_vs_kernel_space.html" title="User space 与 Kernel space">&nbsp;⇒</a></li>
+</ul>
+</div>
+
+</div>
+</div>
+
+                          
+<article class="hentry">
+                                    <h1 id="page-title" class="asset-name entry-title">理解字节序</h1>
+
+
+
+<div class="asset-meta">
+                                        
+
+                                            <p class="vcard author">作者： <a class="fn url" href="https://www.ruanyifeng.com">阮一峰</a></p>
+                                    <p>日期： <a href="https://www.ruanyifeng.com/blog/2016/11/"><abbr class="published" title="2016-11-22T09:40:58+08:00">2016年11月22日</abbr></a></p>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+                                
+                                <div class="asset-content entry-content" id="main-content">
+
+                                    <!-- div class="asset-body" -->
+                                        <p>1.</p>
+
+<p>计算机硬件有两种储存数据的方式：大端字节序（big endian）和小端字节序（little endian）。</p>
+
+                                    <!-- /div -->
+
+
+                                    <!-- div id="more" class="asset-more" -->
+                                        <p>举例来说，数值<code>0x2211</code>使用两个字节储存：高位字节是<code>0x22</code>，低位字节是<code>0x11</code>。</p>
+
+<blockquote>
+  <ul>
+<li><strong>大端字节序</strong>：高位字节在前，低位字节在后，这是人类读写数值的方法。</li>
+<li><strong>小端字节序</strong>：低位字节在前，高位字节在后，即以<code>0x1122</code>形式储存。</li>
+</ul>
+</blockquote>
+
+<p><img src="https://www.ruanyifeng.com/blogimg/asset/2016/bg2016112202.jpg" alt="" title="" /></p>
+
+<p>同理，<code>0x1234567</code>的大端字节序和小端字节序的写法如下图。</p>
+
+<p><img src="https://www.ruanyifeng.com/blogimg/asset/2016/bg2016112201.gif" alt="" title="" /></p>
+
+<p>2.</p>
+
+<p>我一直不理解，为什么要有字节序，每次读写都要区分，多麻烦！统一使用大端字节序，不是更方便吗？</p>
+
+<p>上周，我读到了一篇<a href="http://blog.erratasec.com/2016/11/how-to-teach-endian.html">文章</a>，解答了所有的疑问。而且，我发现原来的理解是错的，字节序其实很简单。</p>
+
+<p>3.</p>
+
+<p>首先，为什么会有小端字节序？</p>
+
+<p>答案是，计算机电路先处理低位字节，效率比较高，因为计算都是从低位开始的。所以，计算机的内部处理都是小端字节序。</p>
+
+<p>但是，人类还是习惯读写大端字节序。所以，除了计算机的内部处理，其他的场合几乎都是大端字节序，比如网络传输和文件储存。</p>
+
+<p>4.</p>
+
+<p>计算机处理字节序的时候，不知道什么是高位字节，什么是低位字节。它只知道按顺序读取字节，先读第一个字节，再读第二个字节。</p>
+
+<p>如果是大端字节序，先读到的就是高位字节，后读到的就是低位字节。小端字节序正好相反。</p>
+
+<p>理解这一点，才能理解计算机如何处理字节序。</p>
+
+<p>5.</p>
+
+<p>字节序的处理，就是一句话：</p>
+
+<blockquote>
+  <p><strong>"只有读取的时候，才必须区分字节序，其他情况都不用考虑。"</strong></p>
+</blockquote>
+
+<p>处理器读取外部数据的时候，必须知道数据的字节序，将其转成正确的值。然后，就正常使用这个值，完全不用再考虑字节序。</p>
+
+<p>即使是向外部设备写入数据，也不用考虑字节序，正常写入一个值即可。外部设备会自己处理字节序的问题。</p>
+
+<p>6.</p>
+
+<p>举例来说，处理器读入一个16位整数。如果是大端字节序，就按下面的方式转成值。</p>
+
+<blockquote><pre><code class="language-clike">
+x = buf[offset] * 256 + buf[offset+1];
+</code></pre></blockquote>
+
+<p>上面代码中，<code>buf</code>是整个数据块在内存中的起始地址，<code>offset</code>是当前正在读取的位置。第一个字节乘以256，再加上第二个字节，就是大端字节序的值，这个式子可以用逻辑运算符改写。</p>
+
+<blockquote><pre><code class="language-clike">
+x = buf[offset]&lt;&lt;8 | buf[offset+1];
+</code></pre></blockquote>
+
+<p>上面代码中，第一个字节左移8位（即后面添8个<code>0</code>），然后再与第二个字节进行或运算。</p>
+
+<p>如果是小端字节序，用下面的公式转成值。</p>
+
+<blockquote><pre><code class="language-clike">
+x = buf[offset+1] * 256 + buf[offset];
+</code></pre></blockquote>
+
+<p>32位整数的求值公式也是一样的。</p>
+
+<blockquote><pre><code class="language-clike">
+/* 大端字节序 */
+i = (data[3]&lt;&lt;0) | (data[2]&lt;&lt;8) | (data[1]&lt;&lt;16) | (data[0]&lt;&lt;24);
+
+/* 小端字节序 */
+i = (data[0]&lt;&lt;0) | (data[1]&lt;&lt;8) | (data[2]&lt;&lt;16) | (data[3]&lt;&lt;24);
+</code></pre></blockquote>
+
+<p>（完）</p>
+
+                                    <!-- /div -->
+
+                                </div>
+    <script type="text/javascript" src="/newwindow.js"></script>
+                                <div class="asset-footer">
+
+<h3>文档信息</h3>
+<ul>
+<li>版权声明：自由转载-非商用-非衍生-保持署名（<a href="http://creativecommons.org/licenses/by-nc-nd/3.0/deed.zh">创意共享3.0许可证</a>）</li>
+<li>发表日期： <abbr class="published" title="2016-11-22T09:40:58+08:00">2016年11月22日</abbr></li>
+
+</ul>
+                                </div>
+</article>
+                            </div>
+
+  <div style="display: inline-block ! important;width: 100%;">
+    <style>.wwads-content .wwads-text {font-size:1.4em;} .wwads-cn img{ border : none;}</style>
+  <div class="wwads-cn wwads-horizontal" data-id="197" style="max-width:100%"></div>
+  </div>
+
+
+<div id="related_entries">
+<h2>相关文章</h2>
+<ul>
+
+<li><strong>2022.08.02: <a href="https://www.ruanyifeng.com/blog/2022/08/dns-query.html">DNS 查询原理详解</a></strong>
+
+                           <div class="entry-body">
+                              通过 DNS 查询，得到域名的 IP 地址，才能访问网站。
+
+                           </div>
+
+</li>
+
+ 
+<li><strong>2022.06.03: <a href="https://www.ruanyifeng.com/blog/2022/06/endianness-analysis.html">字节序探析：大端与小端的比较</a></strong>
+
+                           <div class="entry-body">
+                              今天谈谈一个重要的计算机概念，大家可能都听说过它，但是很少深究，那就是字节序（Endianness）。
+
+                           </div>
+
+</li>
+
+ 
+<li><strong>2022.02.04: <a href="https://www.ruanyifeng.com/blog/2022/02/10g-ethernet.html">万兆家庭网络的时代</a></strong>
+
+                           <div class="entry-body">
+                              最近，我想将家里的网络设备，都升级到千兆。
+
+                           </div>
+
+</li>
+
+ 
+<li><strong>2021.12.07: <a href="https://www.ruanyifeng.com/blog/2021/12/web3.html">为什么 Web3 与区块链有关</a></strong>
+
+                           <div class="entry-body">
+                              互联网迄今有两个阶段：Web 1.0 和 Web 2.0。
+
+                           </div>
+
+</li>
+
+ 
+</ul>
+</div>
+
+
+                    
+
+                    <div id="comments" class="comments">
+
+
+    
+    
+        
+    <h2 class="comments-header">留言（35条）</h2>
+
+    <div id="comments-content" class="comments-content" style="clear: left;">
+        
+        <div id="comment-368883" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">ahern88</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-368883">
+            <p>挺好的，一直不清楚大端小端的作用</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="November 22, 2016 10:11 AM">2016年11月22日 10:11</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-368883">#</a>
+ | <a href="#comment-text" title="引用ahern88的这条留言" onclick="return CommentQuote('comment-quote-368883','ahern88');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-368885" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">bones7456</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-368885">
+            <p>原文链接需要 s/htm$/html/g 一下。</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="November 22, 2016 10:21 AM">2016年11月22日 10:21</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-368885">#</a>
+ | <a href="#comment-text" title="引用bones7456的这条留言" onclick="return CommentQuote('comment-quote-368885','bones7456');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-368894" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">islet8</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-368894">
+            <p>有一点没说清楚，为什么写不用关心大小端？既然写的时候不用关心，那么读的时候决定大小端的依据来自哪里？</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="November 22, 2016 11:00 AM">2016年11月22日 11:00</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-368894">#</a>
+ | <a href="#comment-text" title="引用islet8的这条留言" onclick="return CommentQuote('comment-quote-368894','islet8');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-368896" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">阮一峰</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-368896">
+            <p>@bones7456：谢谢指出，已经改正。</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="November 22, 2016 11:03 AM">2016年11月22日 11:03</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-368896">#</a>
+ | <a href="#comment-text" title="引用阮一峰的这条留言" onclick="return CommentQuote('comment-quote-368896','阮一峰');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-368897" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">业余草</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-368897">
+            <p>不错！如果在结合实例就更好了，来个demo，在程序中如何使用，岂不是完美！</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="November 22, 2016 11:07 AM">2016年11月22日 11:07</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-368897">#</a>
+ | <a href="#comment-text" title="引用业余草的这条留言" onclick="return CommentQuote('comment-quote-368897','业余草');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-368900" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">端序侠</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-368900">
+            <p>只有读取时需要连续读取超过一个字节数据时才需要考虑字节序问题。<br />
+</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="November 22, 2016 11:20 AM">2016年11月22日 11:20</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-368900">#</a>
+ | <a href="#comment-text" title="引用端序侠的这条留言" onclick="return CommentQuote('comment-quote-368900','端序侠');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-368919" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">rednax</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-368919">
+            <p>“计算机的内部处理都是小端字节序”不正确……</p>
+
+<p>虽然x86是小端的，不过也有很多CPU是大端的（比如powerpc）。另外小端虽然对加法器比较友好，但除法还是大端更合适，所以这种取舍其实只是一些历史问题吧……</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="November 22, 2016 12:24 PM">2016年11月22日 12:24</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-368919">#</a>
+ | <a href="#comment-text" title="引用rednax的这条留言" onclick="return CommentQuote('comment-quote-368919','rednax');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-368921" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">业余草</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-368921">
+            <p>@rednax：</p>
+
+<p>恩恩，赞同，多谢指出<br />
+</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="November 22, 2016 12:35 PM">2016年11月22日 12:35</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-368921">#</a>
+ | <a href="#comment-text" title="引用业余草的这条留言" onclick="return CommentQuote('comment-quote-368921','业余草');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-368955" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">carlxu</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-368955">
+            <p>小端模式 ：强制转换数据不需要调整字节内容，1、2、4字节的存储方式一样。<br />
+大端模式 ：符号位的判定固定为第一个字节，容易判断正负。</p>
+
+<p>小端模式更适合系统内部，大端模式更适合网络数据传递，加上一些历史引领的原因，<br />
+导致现在两种字节序方式并存。</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="November 22, 2016  8:08 PM">2016年11月22日 20:08</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-368955">#</a>
+ | <a href="#comment-text" title="引用carlxu的这条留言" onclick="return CommentQuote('comment-quote-368955','carlxu');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-368988" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">zeke</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-368988">
+            <p>即使是向外部设备写入数据，也不用考虑字节序，正常写入一个值即可。外部设备会自己处理字节序的问题。</p>
+
+<p>这个有疑问，如果向外部设备写入数据不考虑字节序，那外部设备怎么知道数据是大端还是小端？</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="November 23, 2016 12:37 PM">2016年11月23日 12:37</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-368988">#</a>
+ | <a href="#comment-text" title="引用zeke的这条留言" onclick="return CommentQuote('comment-quote-368988','zeke');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-369055" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author"> 四叶草日记</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-369055">
+            <p>赞一个，感谢大神分享！！！</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="November 24, 2016  9:48 AM">2016年11月24日 09:48</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-369055">#</a>
+ | <a href="#comment-text" title="引用 四叶草日记的这条留言" onclick="return CommentQuote('comment-quote-369055',' 四叶草日记');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-369169" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">cccc</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-369169">
+            <p>请问能讲一下换行符的发展历史么？也就是/r/n之类的问题，还有utf-8的bom问题</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="November 25, 2016  3:11 PM">2016年11月25日 15:11</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-369169">#</a>
+ | <a href="#comment-text" title="引用cccc的这条留言" onclick="return CommentQuote('comment-quote-369169','cccc');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-369191" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">tripleW</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-369191">
+            <blockquote>
+<pre>引用zeke的发言：</pre>
+
+<p>即使是向外部设备写入数据，也不用考虑字节序，正常写入一个值即可。外部设备会自己处理字节序的问题。</p>
+
+<p>这个有疑问，如果向外部设备写入数据不考虑字节序，那外部设备怎么知道数据是大端还是小端？</p>
+
+</blockquote>
+
+<p>这就是驱动的作用了~~~</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="November 26, 2016  8:58 AM">2016年11月26日 08:58</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-369191">#</a>
+ | <a href="#comment-text" title="引用tripleW的这条留言" onclick="return CommentQuote('comment-quote-369191','tripleW');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-369379" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">李杰</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-369379">
+            <p>C++和Java做数据传输时，就会遇到字节序不一致的问题</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="November 28, 2016  6:05 PM">2016年11月28日 18:05</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-369379">#</a>
+ | <a href="#comment-text" title="引用李杰的这条留言" onclick="return CommentQuote('comment-quote-369379','李杰');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-369381" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">小码驹</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-369381">
+            <p>阮老师您好：<br />
+我是一名大三学生，一直再学js，是通过你的博客一步步学习js的。感觉您的博客非常好。但是我近期很迷茫，想提高js编程能力不知道从何下手。希望能得到您的指点</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="November 28, 2016  7:02 PM">2016年11月28日 19:02</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-369381">#</a>
+ | <a href="#comment-text" title="引用小码驹的这条留言" onclick="return CommentQuote('comment-quote-369381','小码驹');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-369388" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">Ts</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-369388">
+            <p>阮老师，http://es6.ruanyifeng.com/#docs/let#留言 es6 let和const命令这一章的不允许重复声明这一块代码图<br />
+// 报错<br />
+function () {<br />
+  let a = 10;<br />
+  var a = 1;<br />
+}</p>
+
+<p>// 报错<br />
+function () {<br />
+  let a = 10;<br />
+  let a = 1;<br />
+}<br />
+好像忘记了为函数命名。</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="November 29, 2016 10:17 AM">2016年11月29日 10:17</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-369388">#</a>
+ | <a href="#comment-text" title="引用Ts的这条留言" onclick="return CommentQuote('comment-quote-369388','Ts');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-369394" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">seder</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-369394">
+            <p>写的挺好，学习了</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="November 29, 2016  1:08 PM">2016年11月29日 13:08</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-369394">#</a>
+ | <a href="#comment-text" title="引用seder的这条留言" onclick="return CommentQuote('comment-quote-369394','seder');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-369472" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">FrozenMap</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-369472">
+            <blockquote>
+<pre>引用bones7456的发言：</pre>
+
+<p>原文链接需要 s/htm$/html/g 一下。</p>
+
+</blockquote>
+
+<p>曾经拜读过你的SimpleHTTPServerWithUpload</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="November 30, 2016  4:47 PM">2016年11月30日 16:47</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-369472">#</a>
+ | <a href="#comment-text" title="引用FrozenMap的这条留言" onclick="return CommentQuote('comment-quote-369472','FrozenMap');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-369805" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">whuang</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-369805">
+            <p>写也要考虑字节序啦，比如发包时要填网络序。<br />
+另外在转发设备里，为了高效，即使在小段系统，有些数据也要用大端存储。</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="December  5, 2016  1:44 PM">2016年12月 5日 13:44</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-369805">#</a>
+ | <a href="#comment-text" title="引用whuang的这条留言" onclick="return CommentQuote('comment-quote-369805','whuang');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-369844" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">damon</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-369844">
+            <p>首先，为什么会有小端字节序？<br />
+答案是，计算机电路先处理低位字节，效率比较高，因为计算都是从低位开始的。所以，计算机的内部处理都是小端字节序。</p>
+
+<p>这段内容有待斟酌，如 51单片机就是大端模式，另外很多 ARM 的 MCU 都是默认小端，且可以用户自己设置选用大端还是小端模式的。</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="December  6, 2016 10:39 AM">2016年12月 6日 10:39</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-369844">#</a>
+ | <a href="#comment-text" title="引用damon的这条留言" onclick="return CommentQuote('comment-quote-369844','damon');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-370748" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">Leland</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-370748">
+            <p>其次，不同系统选择的Endian也不尽相同，如MacOS就是Big Endian.</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="December 21, 2016 10:58 AM">2016年12月21日 10:58</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-370748">#</a>
+ | <a href="#comment-text" title="引用Leland的这条留言" onclick="return CommentQuote('comment-quote-370748','Leland');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-371083" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">杨彦朋</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-371083">
+            <p>最近一个Demo在使用Socket进行通信，Java客户端和C服务器端，数据包的传输统一采用Byte格式，不过java处理大端字节序，c处理小端字节序，看到这个转换方法，和具体的使用目的，还不错啊</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="December 26, 2016 12:41 PM">2016年12月26日 12:41</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-371083">#</a>
+ | <a href="#comment-text" title="引用杨彦朋的这条留言" onclick="return CommentQuote('comment-quote-371083','杨彦朋');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-372271" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">Donald</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-372271">
+            <p>"计算机电路先处理低位字节，效率比较高"<br />
+这个从何谈起？对于计算机，大小字节序没有效率的问题，这是个习惯问题。就像有人习惯用左手有人习惯用右手。</p>
+
+<p>“计算机的内部处理都是小端字节序”<br />
+这个是错误的。早期的UNIX CPU都是用大字节。其实用小字节的CPU很少，是从x86开始。AMR可以大小字节切换，不过习惯是设成小字节的。</p>
+
+<p>网络传输习惯用大字节是因为早期网络规则制定者IBM,DIGITAL等的CPU都是大字节的。这只是一个习惯，如果没有交互性的问题，比如是私有的协议，大小字节都没所谓。</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="January 23, 2017  7:07 AM">2017年1月23日 07:07</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-372271">#</a>
+ | <a href="#comment-text" title="引用Donald的这条留言" onclick="return CommentQuote('comment-quote-372271','Donald');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-372273" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">Donald</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-372273">
+            <p>程序中处理字节序不应该用文中的转换方法。当不知道当前cpu用什么字节序，像ARM这样可以切换字节序的CPU，这样的方法会得到错误的结果。</p>
+
+<p>程序中不应该出现大小字节序的问题，只有“网络字节序”和“本机字节序”。应该使用ntohl,ntohs,htonl,htons进行转换。</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="January 23, 2017  9:42 AM">2017年1月23日 09:42</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-372273">#</a>
+ | <a href="#comment-text" title="引用Donald的这条留言" onclick="return CommentQuote('comment-quote-372273','Donald');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-372956" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">wade</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-372956">
+            <p>阮老师，最后举的32位的例子，写反了吧？刚好颠倒。</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="February 15, 2017  1:33 PM">2017年2月15日 13:33</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-372956">#</a>
+ | <a href="#comment-text" title="引用wade的这条留言" onclick="return CommentQuote('comment-quote-372956','wade');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-373156" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">王嘉成</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-373156">
+            <p>逻辑运算符 => 位运算符</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="February 20, 2017  2:52 PM">2017年2月20日 14:52</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-373156">#</a>
+ | <a href="#comment-text" title="引用王嘉成的这条留言" onclick="return CommentQuote('comment-quote-373156','王嘉成');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-373816" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">gibson</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-373816">
+            <p>/* 大端字节序 */<br />
+i = (data[3]
+
+<p>/* 小端字节序 */<br />
+i = (data[0]
+
+<p>楼住您好！<br />
+这两个字节序是不是写反了。。。</p></p></p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="March  3, 2017 11:55 AM">2017年3月 3日 11:55</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-373816">#</a>
+ | <a href="#comment-text" title="引用gibson的这条留言" onclick="return CommentQuote('comment-quote-373816','gibson');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-374126" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">7heaven</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-374126">
+            <p>其实还有middle-endian</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="March  7, 2017  6:45 PM">2017年3月 7日 18:45</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-374126">#</a>
+ | <a href="#comment-text" title="引用7heaven的这条留言" onclick="return CommentQuote('comment-quote-374126','7heaven');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-374193" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">Digital</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-374193">
+            <blockquote>
+<pre>引用Donald的发言：</pre>
+
+<p>"计算机电路先处理低位字节，效率比较高"<br />
+这个从何谈起？对于计算机，大小字节序没有效率的问题，这是个习惯问题。就像有人习惯用左手有人习惯用右手。</p>
+
+<p>“计算机的内部处理都是小端字节序”<br />
+这个是错误的。早期的UNIX CPU都是用大字节。其实用小字节的CPU很少，是从x86开始。AMR可以大小字节切换，不过习惯是设成小字节的。</p>
+
+<p>网络传输习惯用大字节是因为早期网络规则制定者IBM,DIGITAL等的CPU都是大字节的。这只是一个习惯，如果没有交互性的问题，比如是私有的协议，大小字节都没所谓。</p>
+
+</blockquote>
+
+<p>这位朋友估计没搞过硬件。大小字节序的确有效率的问题，你自己拿逻辑门堆一个ALU就明白了。算加减乘除要从LSB到MSB进位。如果先把小位算完了再算大位，直接把carry out加到大位里就可以了，这个在8位CPU上尤其重要。当然现在的处理器已经极为复杂，这点优化已经没必要了，大小字节纯粹是为了向后兼容。</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="March  8, 2017 12:44 PM">2017年3月 8日 12:44</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-374193">#</a>
+ | <a href="#comment-text" title="引用Digital的这条留言" onclick="return CommentQuote('comment-quote-374193','Digital');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-375355" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">G0561</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-375355">
+            <p>不浮躁的一个人，赞你</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="March 23, 2017  8:12 PM">2017年3月23日 20:12</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-375355">#</a>
+ | <a href="#comment-text" title="引用G0561的这条留言" onclick="return CommentQuote('comment-quote-375355','G0561');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-375650" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">Donald</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-375650">
+            <blockquote>
+<pre>引用Digital的发言：</pre>
+
+<p></p>
+
+<p>这位朋友估计没搞过硬件。大小字节序的确有效率的问题，你自己拿逻辑门堆一个ALU就明白了。算加减乘除要从LSB到MSB进位。如果先把小位算完了再算大位，直接把carry out加到大位里就可以了，这个在8位CPU上尤其重要。当然现在的处理器已经极为复杂，这点优化已经没必要了，大小字节纯粹是为了向后兼容。</p>
+
+</blockquote>
+
+<p>这位朋友估计好久没搞过硬件了，还是停留在8位机的思维。32位的ALU信号从数据线过来只需要一个上升或下降缘。在处理器内部只有一种字节序，没有两种东西的比较问题。</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="March 29, 2017  9:48 PM">2017年3月29日 21:48</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-375650">#</a>
+ | <a href="#comment-text" title="引用Donald的这条留言" onclick="return CommentQuote('comment-quote-375650','Donald');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-377637" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">Jack Lin</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-377637">
+            <blockquote>
+<pre>引用gibson的发言：</pre>
+
+<p>/* 大端字节序 */<br />
+i = (data[3]</p>
+
+<p>/* 小端字节序 */<br />
+i = (data[0]</p>
+
+<p>楼住您好！<br />
+这两个字节序是不是写反了。。。</p>
+
+</blockquote>
+
+<p>没错吧！</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="June  2, 2017 11:23 AM">2017年6月 2日 11:23</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-377637">#</a>
+ | <a href="#comment-text" title="引用Jack Lin的这条留言" onclick="return CommentQuote('comment-quote-377637','Jack Lin');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-377638" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">Jack Lin</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-377638">
+            <blockquote>
+<pre>引用Donald的发言：</pre>
+
+<p></p>
+
+<p>这位朋友估计好久没搞过硬件了，还是停留在8位机的思维。32位的ALU信号从数据线过来只需要一个上升或下降缘。在处理器内部只有一种字节序，没有两种东西的比较问题。</p>
+
+</blockquote>
+
+<p>你们俩继续讨论，我不懂硬件，只能前排观看！</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="June  2, 2017 11:24 AM">2017年6月 2日 11:24</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-377638">#</a>
+ | <a href="#comment-text" title="引用Jack Lin的这条留言" onclick="return CommentQuote('comment-quote-377638','Jack Lin');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-410935" class="comment">
+    <div  class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">ming__</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-410935">
+            <blockquote>
+<pre>引用Donald的发言：</pre>
+
+<p>程序中处理字节序不应该用文中的转换方法。当不知道当前cpu用什么字节序，像ARM这样可以切换字节序的CPU，这样的方法会得到错误的结果。</p>
+
+<p>程序中不应该出现大小字节序的问题，只有“网络字节序”和“本机字节序”。应该使用ntohl,ntohs,htonl,htons进行转换。</p>
+
+</blockquote>
+
+<p>你的这句，“程序中不应该出现大小字节序的问题，只有‘网络字节序’和‘本机字节序’。应该使用ntohl,ntohs,htonl,htons进行转换"。我很受用，感觉一下子就掌握到了问题的本质，即在什么地方需要注意什么问题。</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="April 28, 2019 10:08 AM">2019年4月28日 10:08</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-410935">#</a>
+ | <a href="#comment-text" title="引用ming__的这条留言" onclick="return CommentQuote('comment-quote-410935','ming__');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    
+        
+        <div id="comment-412393" class="comment">
+    <div id="comment-last" class="inner">
+        <div class="comment-header">
+            <div class="asset-meta">
+<p>
+                <span class="byline">
+                    
+
+                    <span class="vcard author">路小鹿</span>
+
+ 说：
+                </span>
+</p>
+            </div>
+        </div>
+        <div class="comment-content" id="comment-quote-412393">
+            <p>阿拉伯语也是从低地址开始读，再也不嫌弃它奇怪了～</p>
+        </div>
+<div class="comment-footer">
+<div class="comment-footer-inner">
+<p>
+                   <abbr class="published" title="July 26, 2019 12:39 AM">2019年7月26日 00:39</abbr>
+ | <a href="https://www.ruanyifeng.com/blog/2016/11/byte-order.html#comment-412393">#</a>
+ | <a href="#comment-text" title="引用路小鹿的这条留言" onclick="return CommentQuote('comment-quote-412393','路小鹿');">引用</a>
+</p>
+</div>
+</div>
+    </div>
+</div>
+        
+    </div>
+        
+    
+
+
+    
+    
+    <div class="comments-open" id="comments-open">
+        <h2 class="comments-open-header">我要发表看法</h2>
+        <div class="comments-open-content">
+
+        
+            <div id="comment-greeting"></div>
+
+            <form method="post" action="https://www.ruanyifeng.com/cgi-bin/mtos/mt-comments.cgi" name="comments_form" id="comments-form" onsubmit="return pleaseWait();">
+                <input type="hidden" name="static" value="1" />
+                <input type="hidden" name="entry_id" value="1916" />
+                <input type="hidden" name="__lang" value="en" />
+                <input type="hidden" name="parent_id" value="" id="comment-parent-id" />
+                <input type="hidden" name="armor" value="1" />
+                <input type="hidden" name="preview" value="" />
+                <input type="hidden" name="sid" value="" />
+                <div id="comments-open-data">
+            <div id="comments-open-text">
+                    <p><label for="comment-text">您的留言
+                    （HTML标签部分可用）</label></p>
+                    <p><textarea id="comment-text" name="text" rows="10" cols="50"></textarea></p>
+                </div>
+                    <div id="comment-form-name">
+                        <p><label for="comment-author">您的大名：</label></p>
+                        <p><input id="comment-author" name="author" size="30" value="" />  <span class="hint"> &laquo;-必填</span></p>
+                    </div>
+                    <div id="comment-form-email">
+                        <p><label for="comment-email">电子邮件：</label></p>
+                        <p><input id="comment-email" name="email" size="30" value="" />  <span class="hint"> &laquo;-必填，不公开</span></p>
+                    </div>
+                    <div id="comment-form-url">
+                        <p><label for="comment-url">个人网址：</label></p>
+                        <p><input id="comment-url" name="url" size="30" value="" />  <span class="hint"> &laquo;-我信任你，不会填写广告链接</span></p>
+                    </div>
+                    <div id="comment-form-remember-me">
+                        <p>
+                        <label for="comment-bake-cookie">记住个人信息？</label><input type="checkbox" id="comment-bake-cookie" name="bakecookie" onclick="!this.checked?forgetMe(document.comments_form):rememberMe(document.comments_form)" value="1" accesskey="r" /></p>
+                    </div>
+                </div>
+                    <div id="comment-form-reply" style="display:none">
+                    <input type="checkbox" id="comment-reply" name="comment_reply" value="" onclick="mtSetCommentParentID()" />
+                    <label for="comment-reply" id="comment-reply-label"></label>
+                </div>
+                <div id="comments-open-captcha"></div>
+                <div id="comments-open-footer">
+<div id="wait" style="display:none;">
+<p><strong>正在发表您的评论，请稍候</strong></p>
+<p>
+<input type="text" name="percent" size="3" style="font-family:Arial; color:black;text-align:center; border-width:medium; border-style:none;">           
+<input type="text" name="chart" size="46" style="font-family:Arial;font-weight:bolder; color:black; padding:0px; border-style:none;">
+</p>
+</div>
+
+                    <p><input type="submit" accesskey="s" name="post" id="comment-submit" value="发表" />  <span class="hint"> &laquo;- 点击按钮</span></p>
+                </div>
+            </form>
+
+
+        </div>
+    </div>
+
+    
+
+
+</div>
+
+
+
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        <script type="text/javascript" src="https://www.ruanyifeng.com/blog/js/prism.js"></script>
+        <script type="text/javascript" src="/blog/checker.js"></script> 
+            <div id="footer">
+<div id="footer-inner">
+  <div id="footer-content">
+
+      
+<!--
+      <section> 
+     </section>
+  <p><a title="Instagram" target="_blank" href="http://instagram.com/ruanyf">Instagram</a></p>
+       <p><a title="订阅" href="https://app.feedblitz.com/f/f.fbz?Sub=348868" target="_blank">邮件订阅</a></p>
+  
+       <h2>Feed</h2>
+       <p><a title="FeedBurner" href="http://feeds.feedburner.com/ruanyifeng" target="_blank">FeedBurner</a></p>
+       <p><a title="atom.xml" href="http://www.ruanyifeng.com/blog/atom.xml" target="_blank">atom.xml</a></p>
+     
+      <p>支付宝：<a title="支付宝" href="alipays://platformapi/startapp?appId=20000067&url=http%3A%2F%2Fwww.ruanyifeng.com%2Fblog" target="_blank">yifeng.ruan@gmail.com</a></p>
+-->
+
+     <section>
+<!--
+       <h2>授权方式</h2>
+       <p><a title="许可证" href="http://creativecommons.org/licenses/by-nc-nd/3.0/deed.zh" target="_blank">自由转载-非商用-非衍生-保持署名</a></p>
+       <h2>微信公号</h2>
+       <h2>社交帐号</h2>
+       <h2>联系方式</h2>
+     -->
+       <p><img src="https://www.wangbase.com/blogimg/asset/202001/bg2020013101.jpg" alt="微信扫描"></p>
+       <p>
+         <a title="微博" href="http://weibo.com/ruanyf" target="_blank">Weibo</a> | 
+         <a title="Twitter" target="_blank" href="https://twitter.com/ruanyf">Twitter</a> |
+         <a title="GitHub" target="_blank" href="https://github.com/ruanyf">GitHub</a>
+       </p>
+     
+     <p>Email: <a title="电子邮件" href="/cdn-cgi/l/email-protection#364f5f50535851184443575876515b575f5a1855595b" target="_blank"><span class="__cf_email__" data-cfemail="abd2c2cdcec5cc85d9decac5ebccc6cac2c785c8c4c6">[email&#160;protected]</span></a></p>
+     </section>
+  
+  
+
+
+  </div>
+</div>
+</div>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+function insertLine(e,t){for(var n=0;n<t;n++)e.parentNode.insertBefore(document.createElement("p"),e)}function getImg(){if(!window["main-content"])return!1;for(var e,t=Array.prototype.slice.call(window["main-content"].getElementsByTagName("img")),n=0;n<t.length;n++){if("display: none !important;"===(e=t[n]).getAttribute("style"))return e;if(n===t.length-1)return!1}}function toObjectUrl(e,t){return fetch(e).then(e=>e.blob()).then(e=>{t(URL.createObjectURL(e))})}function toDataURL(e,t){var n=new XMLHttpRequest;n.open("get",e),n.responseType="blob",n.onload=function(){var e=new FileReader;e.onload=function(){t(this.result)},e.readAsDataURL(n.response)},n.send()}setTimeout(function(){var e=getImg();e&&(insertLine(e.parentNode,2),toObjectUrl(e.src,function(t){var n=document.createElement("p"),r=document.createElement("img");r.src=t,n.appendChild(r),e.parentNode.parentNode.insertBefore(n,e.parentNode)}))},3e3);
+</script>                                                                                                                                                                                                                                                                                                                                                                                                                                                     
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-46829782-1', 'ruanyifeng.com');
+  ga('send', 'pageview');
+
+</script>
+
+<script type="text/javascript" src="/blog/stats.js"></script>
+<script>
+var supportImg = document.querySelector('#support-img');
+
+if (supportImg && _hmt) {
+  _hmt.push(['_trackEvent', 'banner', 'load']);
+  supportImg.addEventListener('click', function () {
+    _hmt.push(['_trackEvent', 'banner', 'click']);
+  }, false);
+}
+
+var homepageImg = document.querySelector('#homepage_sponsor');
+if (homepageImg && _hmt) {
+  _hmt.push(['_trackEvent', 'homepage-banner', 'load']);
+  homepageImg.addEventListener('click', function () {
+    _hmt.push(['_trackEvent', 'homepage-banner', 'click']);
+  }, false);
+}
+</script>
+
+
+
+        </div>
+    </div>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'8cc2ae46f8056820',t:'MTcyNzg1MTAxNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
